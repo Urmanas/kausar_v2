@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <link rel="stylesheet" href="{% static 'menu/style.css' %}">
+    <meta charset="UTF-8">
+    <title>KAUSAR Coffee & Bakery</title>
+</head>
+
+<body>
+    <h1>KAUSAR</h1>
+    <h2>Наше меню</h2>
+
+    {% for product in products %}
+        <div class="product-card">
+            <h2>{{ product.name }}</h2>
+            <h2>{{ product.category.name }}</h2>
+            <p>{{ product.price }} сом</p>
+    {% empty %}
+            <p>Товара пока нет в наличии</p>
+        </div>
+    {% endfor %}
+</body>
+</html>
