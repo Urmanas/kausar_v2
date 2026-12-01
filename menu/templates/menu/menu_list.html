@@ -15,11 +15,11 @@
     {% for product in products %}
         <div class="product-card">
             <h2>{{ product.name }}</h2>
-            <h2>{{ product.category.name }}</h2>
+            <p>{{ product.category.name }}</p>
             <p>{{ product.price }} сом</p>
+        </div>
     {% empty %}
             <p>Товара пока нет в наличии</p>
-        </div>
     {% endfor %}
 </body>
 </html>

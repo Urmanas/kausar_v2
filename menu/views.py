@@ -11,4 +11,4 @@ def menu_list(request):
         "products": products,
     }
 
-    return render(request, 'menu/menu_list.html')
+    return render(request, 'menu/menu_list.html', context)
