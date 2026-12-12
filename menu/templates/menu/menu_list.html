@@ -5,6 +5,7 @@
 <head>
     <link rel="stylesheet" href="{% static 'menu/style.css' %}">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KAUSAR Coffee & Bakery</title>
 </head>
 
@@ -12,14 +13,42 @@
     <h1>KAUSAR</h1>
     <h2>Наше меню</h2>
 
-    {% for product in products %}
-        <div class="product-card">
-            <h2>{{ product.name }}</h2>
-            <p>{{ product.category.name }}</p>
-            <p>{{ product.price }} сом</p>
+<a href="/">Все товары</a>
+
+<div class="categories">
+    {% for category in categories %}
+        <div class="category-item">
+            <a href="?category={{ category.id }}"
+                class="{% if category.id == selected_category_id %}active{% endif %}">
+                {{ category.name }}
+            </a>
         </div>
     {% empty %}
-            <p>Товара пока нет в наличии</p>
+        <p>Категории пока нет.</p>
     {% endfor %}
+</div>
+<div class="product-grid">
+    {% for product in products %}
+        <div class="product-card">
+
+            {% if product.image %}
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.name }}"
+                    class="product-image"
+                >
+            {% endif %}
+
+            <div class="product-info">
+                <h2>{{ product.name }}</h2>
+                <p>{{ product.category.name }}</p>
+                <p>{{ product.price }} сом</p>
+            </div>
+
+        </div>
+    {% empty %}
+        <p>Сейчас нет доступных товаров.</p>
+    {% endfor %}
+</div>
 </body>
 </html>
