@@ -41,8 +41,13 @@
 
             <div class="product-info">
                 <h2>{{ product.name }}</h2>
-                <p>{{ product.category.name }}</p>
-                <p>{{ product.price }} сом</p>
+
+                <p class="product-category">
+                    {{ product.category.name }}
+                </p>
+                <p class="product-price">
+                    {{ product.price }} сом
+                </p>
             </div>
 
         </div>
