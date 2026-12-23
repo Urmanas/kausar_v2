@@ -1,3 +1,8 @@
+
+/* =========================
+   1. ОСНОВНЫЕ НАСТРОЙКИ
+========================= */
+
 body {
     margin: 0;
     padding: 20px;
@@ -5,38 +10,144 @@ body {
     font-family: Arial, sans-serif;
 }
 
+
+/* =========================
+   2. ШАПКА KAUSAR
+========================= */
+
+.site-header {
+    text-align: center;
+    padding: 30px 15px 24px;
+    background-color: #f4ebdd;
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 20px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #513522;
+}
+
+.brand span {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #94765d;
+}
+
+.header-description {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: #75563f;
+}
+
+
+/* =========================
+   3. ЗАГОЛОВОК МЕНЮ
+========================= */
+
+.menu-title {
+    color: #33251d;
+    font-size: 24px;
+}
+
+
+/* =========================
+   4. КАТЕГОРИИ
+========================= */
+
+.categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 10px 0 16px;
+    white-space: nowrap;
+    scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar {
+    display: none;
+}
+
+.category-item {
+    flex: 0 0 auto;
+}
+
+.category-item a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    min-height: 42px;
+    box-sizing: border-box;
+    border-radius: 25px;
+    background-color: #f1e8dd;
+    color: #513522;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.category-item a.active {
+    background-color: #6b4226;
+    color: white;
+    font-weight: bold;
+}
+
+
+/* =========================
+   5. СЕТКА ТОВАРОВ
+========================= */
+
 .product-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
 }
 
-@media (min-width: 768px) {
-    .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
+
+/* =========================
+   6. КАРТОЧКА ТОВАРА
+========================= */
 
 .product-card {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     width: 100%;
     box-sizing: border-box;
-    padding: 12px;
+    padding: 10px;
     background-color: #ffffff;
     border: 1px solid #eee7df;
-    border-radius: 16px;
+    border-radius: 14px;
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
 }
 
+
+/* =========================
+   7. ФОТОГРАФИИ
+========================= */
+
 .product-image {
-    width: 112px;
-    height: 112px;
+    width: 100px;
+    height: 100px;
     object-fit: cover;
+    object-position: center;
     border-radius: 12px;
-    flex-shrink: 0;
+    flex: 0 0 100px;
+    background-color: #f4ebdd;
 }
+
+
+/* =========================
+   8. ИНФОРМАЦИЯ О ТОВАРЕ
+========================= */
 
 .product-info {
     display: flex;
@@ -48,62 +159,132 @@ body {
 
 .product-info h2 {
     margin: 0;
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1.3;
     color: #33251d;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
-.product-category {
-    margin: 0;
-    font-size: 13px;
-    color: #8b7565;
-}
-
-.product-price {
-    margin: 0;
-    font-size: 17px;
-    font-weight: bold;
-    color: #6b4226
-}
 .product-info p {
     margin: 0;
 }
 
-.product-info h2 {
-    font-size: 18px;
-    overflow-wrap: anywhere;
+.product-category {
+    font-size: 12px;
+    color: #8b7565;
 }
 
-.category-item a.active {
+.product-info .product-price {
+    align-self: flex-start;
+    margin: 4px 0 0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background-color: #f4ebdd;
+    color: #6b4226;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   9. АДАПТИВНОСТЬ
+========================= */
+
+@media (min-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Основной контейнер меню */
+.menu-container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Ограничиваем ширину шапки */
+.site-header {
+    max-width: 960px;
+    margin: 0 auto 20px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .site-header {
+        padding: 24px 12px 20px;
+    }
+
+    .brand h1 {
+        font-size: 30px;
+    }
+
+    .header-description {
+        font-size: 13px;
+    }
+}
+
+/* Основная область меню */
+.menu-container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Ограничиваем ширину шапки*/
+.site-header {
+    max-width: 960px;
+    margin: 0 auto 20px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+    .site-header {
+        padding: 24px 12px 20px;
+    }
+    .brand h1 {
+        font-size: 30px;
+    }
+    .header-description {
+        font-size: 13px;
+    }
+}
+
+.position-test {
+    position: absolute;
+    top: 10px;
+    right: 10px;
     background-color: #6b4226;
     color: white;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 11px; 
+}
+
+.whatsapp-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+
+    padding: 14px 20px;
+    background-color: #25D366;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
     font-weight: bold;
 }
 
-.categories {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    padding: 10px 0;
-    white-space: nowrap;
+.whatsapp-button:hover {
+    background-color: #1da;
 }
 
-.category-item {
-    flex-shrink: 0;
-}
-
-.category-item a {
-    display: block;
-    padding: 10px 16px;
-    background-color: #f2f2f2;
-    color: #333;
-    text-decoration: none;
-    border-radius: 20px;
-}
-
-.category-item a.active {
-    background-color: #6b4226;
-    color: white;
-    font-weight: bold;
-}
