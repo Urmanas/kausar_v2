@@ -28,7 +28,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
-    "192.168.0.102",
+    "192.168.0.105",
 ]
 
 
@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "core",
     "menu",
+    "orders",
 ]
 
 MIDDLEWARE = [
